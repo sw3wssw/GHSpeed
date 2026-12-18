@@ -75,18 +75,19 @@ function connect(url) {
 
 const SNAP_EXPR = `(() => {
   const q = (s) => document.querySelector(s);
+  const stepStatus = (li) => li.classList.contains('done') ? 'done' : li.classList.contains('running') ? 'running' : li.classList.contains('failed') ? 'failed' : 'pending';
   const steps = [...document.querySelectorAll('#steps .step')].map((li) => ({
-    status: li.dataset.status,
-    name: li.querySelector('.step-name') ? li.querySelector('.step-name').textContent : '',
-    msg: li.querySelector('.step-msg') ? li.querySelector('.step-msg').textContent : '',
+    status: stepStatus(li),
+    name: li.querySelector('b') ? li.querySelector('b').textContent : '',
+    msg: li.querySelector('p') ? li.querySelector('p').textContent : '',
   }));
   const visible = (id) => q(id) && !q(id).classList.contains('hidden');
-  const phase = visible('#view-success') ? 'success' : visible('#view-fail') ? 'failed' : visible('#view-run') ? 'running' : visible('#view-idle') ? 'idle' : 'unknown';
+  const phase = visible('#home-success') ? 'success' : visible('#home-fail') ? 'failed' : visible('#home-run') ? 'running' : visible('#home-idle') ? 'idle' : 'unknown';
   return {
     phase,
     pct: q('#run-percent') ? q('#run-percent').textContent : '',
     attempt: q('#run-attempt') ? q('#run-attempt').textContent : '',
-    retry: q('#run-attempt') && !q('#run-attempt').classList.contains('hidden') ? q('#run-attempt').textContent : '',
+    retry: q('#retry-banner') && !q('#retry-banner').classList.contains('hidden') ? q('#retry-banner').textContent : '',
     steps,
   };
 })()`;
@@ -115,6 +116,9 @@ async function main() {
     }
     if (!uiReady) throw new Error('UI never reached idle home');
     const uiMs = Date.now() - launchedAt;
+    await sleep(120);
+    // 3.1 首次启动会弹新手引导，基准测量前先跳过，避免挡住 #btn-start
+    await evaluate(`(() => { const ob = document.querySelector('#onboarding'); if (ob && !ob.classList.contains('hidden')) { const s = document.querySelector('#ob-skip'); if (s) s.style.visibility === 'hidden' ? document.querySelector('#ob-next').click() : s.click(); } return 'ok'; })()`);
     await sleep(120);
 
     const stepsTimeline = [];

@@ -1263,7 +1263,7 @@ dependencies = [
 
 [[package]]
 name = "ghspeed"
-version = "3.0.1"
+version = "3.1.0"
 dependencies = [
  "async-channel",
  "chrono",

@@ -381,7 +381,8 @@ pub fn apply_hosts(mapping: &BTreeMap<String, String>) -> Result<ApplyReport, St
 
     let bp = backup_path();
     let mp = meta_path();
-    if !bp.exists() {
+    let fresh_backup = !bp.exists();
+    if fresh_backup {
         if let Some(parent) = bp.parent() {
             let _ = fs::create_dir_all(parent);
         }
@@ -412,7 +413,14 @@ pub fn apply_hosts(mapping: &BTreeMap<String, String>) -> Result<ApplyReport, St
     sb.push(b'\n');
 
     let content = to_crlf(&sb);
-    write_hosts_bytes(&hp, &content).map_err(|e| format!("写不进去，通常是权限不够：{e}"))?;
+    if let Err(e) = write_hosts_bytes(&hp, &content) {
+        // 权限不够等写入失败：hosts 原样未动时，把本次刚建的临时备份也清掉，不留假残留
+        if fresh_backup && fs::read(&hp).map(|cur| cur == orig).unwrap_or(false) {
+            let _ = fs::remove_file(&bp);
+            let _ = fs::remove_file(&mp);
+        }
+        return Err(format!("写不进去，通常是权限不够：{e}"));
+    }
     Ok(ApplyReport {
         written: mapping.len(),
         conflicts,
@@ -429,7 +437,10 @@ pub fn restore_hosts() -> Result<(), String> {
 
     if bp.exists() {
         let bak = fs::read(&bp).map_err(|e| format!("还原失败：{e}"))?;
-        write_hosts_bytes(&hp, &bak).map_err(|e| format!("还原失败：{e}"))?;
+        // hosts 已经和备份逐字节一致时不用再写（没有管理员权限也能顺手清掉多余备份）
+        if fs::read(&hp).map(|cur| cur != bak).unwrap_or(true) {
+            write_hosts_bytes(&hp, &bak).map_err(|e| format!("还原失败：{e}"))?;
+        }
         let ro = fs::read_to_string(meta_path())
             .map(|s| s.trim() == "readonly=1")
             .unwrap_or(false);
@@ -763,6 +774,29 @@ mod tests {
         assert!(healed);
         assert_eq!(fs::read(&sb.hosts).unwrap(), orig.as_bytes());
         assert!(!legacy_backup_path().exists());
+    }
+
+    #[test]
+    #[cfg(windows)]
+    fn test_failed_write_cleans_fresh_backup() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let sb = Sandbox::new("failed_write");
+        let orig = b"127.0.0.1 localhost\n";
+        fs::write(&sb.hosts, orig).unwrap();
+        // 只允许别的句柄读、不允许写，模拟 hosts 被占用 / 没有写入权限
+        let hold = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .share_mode(1)
+            .open(&sb.hosts)
+            .unwrap();
+        let err = apply_hosts(&mapping()).unwrap_err();
+        drop(hold);
+        assert!(err.contains("写不进去"), "应报写入失败：{err}");
+        assert_eq!(fs::read(&sb.hosts).unwrap(), orig, "失败后 hosts 必须保持原样");
+        assert!(!backup_path().exists(), "失败后本次新建的备份文件应清掉");
+        assert!(!meta_path().exists(), "失败后本次新建的备份元信息应清掉");
+        assert_all_clean(&check_clean(orig));
     }
 
     #[test]

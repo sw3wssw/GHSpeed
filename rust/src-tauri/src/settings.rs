@@ -17,7 +17,7 @@ pub struct Settings {
     pub browser_id: String,
     pub browser_name: String,
     pub browser_path: String,
-    /// 旧版新手引导字段，保留兼容 3.0.0 配置
+    /// 新手引导是否已看过（3.1 起全新安装默认弹一次引导）
     pub onboarding_seen: bool,
     /// 提示音（默认开）
     pub sound: bool,
@@ -32,7 +32,7 @@ impl Default for Settings {
             browser_id: String::new(),
             browser_name: String::new(),
             browser_path: String::new(),
-            onboarding_seen: true,
+            onboarding_seen: false,
             sound: true,
             auto_open: false,
         }
@@ -54,7 +54,7 @@ impl Settings {
 pub fn load() -> Settings {
     match fs::read(settings_path()) {
         Ok(bytes) => {
-            // 3.0.0 的旧设置没有 auto_open 字段；升级到 3.0.1 时套用新默认（跟随系统、提示音开、不自动打开）
+            // 3.0.0 的旧设置没有 auto_open 字段；升级到 3.1 时套用新默认（跟随系统、提示音开、不自动打开）
             let legacy = serde_json::from_slice::<serde_json::Value>(&bytes)
                 .ok()
                 .and_then(|v| v.as_object().map(|o| !o.contains_key("auto_open")))

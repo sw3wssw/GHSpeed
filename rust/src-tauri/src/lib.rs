@@ -1,4 +1,4 @@
-//! GHSpeed 3.0.0 —— Tauri 2 后端：状态管理、命令层、退出清理。
+//! GHSpeed 3.1.0 —— Tauri 2 后端：状态管理、命令层、退出清理。
 
 mod domains;
 mod history;
@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager, State};
 
-pub const VERSION: &str = "3.0.1";
+pub const VERSION: &str = "3.1.0";
 pub const AUTHOR: &str = "sw3wssw";
 pub const REPO_URL: &str = "https://github.com/sw3wssw/GHSpeed";
 pub const LICENSE_NAME: &str = "MIT + Commons Clause（可二创，禁止售卖）";

@@ -20,7 +20,7 @@
    cargo test --lib
    ```
    三组零残留向量（LF / CRLF / 极简 hosts）的还原 MD5 和字节数一个都不能变。
-4. 提交前自己跑一遍 `cargo build --release`，并在真机上点一遍「开始加速 → 退出」，确认 hosts 还原干净。
+4. 改界面时编辑 `rust/ui-src/`，再运行 `node rust/tools/compress-ui.mjs` 重新生成 `rust/ui/`（需要 Bun，默认 `D:/Tools/bun/bun.exe`，可用 `BUN_EXE` 覆盖）；提交前自己跑一遍 `cargo build --release`，并在真机上点一遍「开始加速 → 退出」，确认 hosts 还原干净。
 5. Commit 信息用大白话写清楚改了什么；PR 描述里说清楚「为什么改」和「怎么验证的」。
 
 ## 红线（PR 不会被合并的情况）
@@ -36,10 +36,12 @@
 | 路径 | 是什么 |
 |---|---|
 | `rust/src-tauri/src/` | Rust 后端：`hosts` 安全核心、`probe` 探测、`sources` 线路来源、`verify` 实测、`domains` 域名、`winsys` 系统层、`pipeline` 主流程、`lib.rs` 命令层 |
-| `rust/ui/` | 前端：`index.html`、`styles.css`、`app.js`，原生 HTML/CSS/JS，无打包器 |
-| `rust/tools/` | 开发辅助：图标生成器、CDP 截图小工具 |
+| `rust/ui-src/` | 3.1 可读前端源码（未压缩、带注释），改界面在这里改 |
+| `rust/ui/` | 随程序打包的压缩前端（`index.html`、`styles.css`、`app.js`，由 `rust/tools/compress-ui.mjs` 生成） |
+| `rust/tools/` | 开发辅助：`compress-ui.mjs` 前端压缩、图标生成器、CDP 截图小工具 |
 | `rust/src-tauri/icons/` | 程序图标（液态玻璃风，多尺寸 ico + png） |
 | `legacy-go/` | 2.1.0 旧版 Go 工程，原样存档 |
-| `docs/BENCHMARK.md` | 同机 Go vs Rust 基准、零残留实测、端点实测 |
+| `docs/BENCHMARK.md` | 同机 Go vs Rust 基准、界面性能基准、零残留实测 |
 | `docs/raw/` | 上述实测的原始日志 |
-| `screenshots/` | 真机截图 |
+| `docs/bench/` | 可复现基准脚本：`bench_gui.mjs`（真机）、`bench_ui.mjs` / `bench_paint.mjs`（界面） |
+| `screenshots/` | 3.1 截图（16 张） |

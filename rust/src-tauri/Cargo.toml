@@ -1,6 +1,6 @@
 [package]
 name = "ghspeed"
-version = "3.0.1"
+version = "3.1.0"
 description = "GHSpeed - GitHub 直连加速（只改 hosts，退出即还原）"
 authors = ["sw3wssw"]
 edition = "2021"
