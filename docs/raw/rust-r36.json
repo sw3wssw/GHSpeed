@@ -1,0 +1,421 @@
+{
+  "tool": "rust-3.0.0",
+  "exe": "D:\\GHSpeed\\rust\\src-tauri\\target\\release\\ghspeed.exe",
+  "pid": 35956,
+  "started_at": "2026-12-18T06:41:36.807Z",
+  "outcome": "success",
+  "ui_ms": 329,
+  "wall_total_ms": 33896,
+  "steps_timeline": [
+    {
+      "name": "找线路",
+      "doneAt": 33,
+      "msg": "先用内置 94 条，其余边到边加"
+    },
+    {
+      "name": "测速度",
+      "doneAt": 2050,
+      "msg": "64 条可用 · 2.0 秒"
+    },
+    {
+      "name": "挑最快的",
+      "doneAt": 3335,
+      "msg": "21 个域名 · 主站走 20.27.177.113"
+    },
+    {
+      "name": "写进系统",
+      "doneAt": 3335,
+      "msg": "写入 21 条，处理 1 条旧记录"
+    },
+    {
+      "name": "刷新缓存",
+      "doneAt": 3363,
+      "msg": "已刷新"
+    }
+  ],
+  "retry_banners": 2,
+  "result": {
+    "ok": true,
+    "time": "2026-12-18 14:42:10",
+    "timestamp": 1797576130681,
+    "github_ip": "20.27.177.113",
+    "github_latency_ms": 102,
+    "domains": [
+      {
+        "host": "api.github.com",
+        "ip": "20.205.243.168",
+        "latency_ms": 189,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "github.blog",
+        "ip": "185.199.109.105",
+        "latency_ms": 409,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "github.com",
+        "ip": "20.27.177.113",
+        "latency_ms": 102,
+        "group": "主站",
+        "git_ok": true,
+        "push_ok": true
+      },
+      {
+        "host": "github.io",
+        "ip": "185.199.108.153",
+        "latency_ms": 394,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "githubstatus.com",
+        "ip": "185.199.108.153",
+        "latency_ms": 388,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "uploads.github.com",
+        "ip": "20.205.243.166",
+        "latency_ms": 195,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "www.github.com",
+        "ip": "20.247.166.64",
+        "latency_ms": 178,
+        "group": "主站",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 436,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars0.githubusercontent.com",
+        "ip": "185.199.110.133",
+        "latency_ms": 457,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars1.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 423,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars2.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 421,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars3.githubusercontent.com",
+        "ip": "185.199.110.133",
+        "latency_ms": 450,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars4.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 418,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "avatars5.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 421,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "media.githubusercontent.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 432,
+        "group": "页面资源",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "codeload.github.com",
+        "ip": "20.6.7.16",
+        "latency_ms": 185,
+        "group": "代码与下载",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "nodeload.github.com",
+        "ip": "57.155.223.241",
+        "latency_ms": 169,
+        "group": "代码与下载",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "raw.github.com",
+        "ip": "185.199.111.133",
+        "latency_ms": 427,
+        "group": "代码与下载",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "raw.githubusercontent.com",
+        "ip": "185.199.110.133",
+        "latency_ms": 457,
+        "group": "代码与下载",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "collector.github.com",
+        "ip": "140.82.114.22",
+        "latency_ms": 797,
+        "group": "",
+        "git_ok": false,
+        "push_ok": false
+      },
+      {
+        "host": "github.community",
+        "ip": "140.82.113.17",
+        "latency_ms": 729,
+        "group": "",
+        "git_ok": false,
+        "push_ok": false
+      }
+    ],
+    "written": 21,
+    "conflicts": 1,
+    "alive": 59,
+    "probed": 189,
+    "sources": {
+      "builtin": 94,
+      "dns": 89,
+      "dns_domains": 29,
+      "online_ok": 3,
+      "online": [
+        {
+          "label": "gitlab.com · ineo6/hosts",
+          "url": "https://gitlab.com/ineo6/hosts/-/raw/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        },
+        {
+          "label": "cdn.jsdelivr.net",
+          "url": "https://cdn.jsdelivr.net/gh/ineo6/hosts@master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        },
+        {
+          "label": "fastly.jsdelivr.net",
+          "url": "https://fastly.jsdelivr.net/gh/ineo6/hosts@master/hosts",
+          "ok": true,
+          "count": 32,
+          "note": "正常"
+        },
+        {
+          "label": "gcore.jsdelivr.net",
+          "url": "https://gcore.jsdelivr.net/gh/ineo6/hosts@master/hosts",
+          "ok": true,
+          "count": 32,
+          "note": "正常"
+        },
+        {
+          "label": "testingcf.jsdelivr.net",
+          "url": "https://testingcf.jsdelivr.net/gh/ineo6/hosts@master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        },
+        {
+          "label": "raw.gitmirror.com · ineo6/hosts",
+          "url": "https://raw.gitmirror.com/ineo6/hosts/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "连不上"
+        },
+        {
+          "label": "ghproxy.net",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/ineo6/hosts/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        },
+        {
+          "label": "gh-proxy.com",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/ineo6/hosts/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        },
+        {
+          "label": "raw.gitmirror.com · GitHub520",
+          "url": "https://raw.gitmirror.com/521xueweihan/GitHub520/main/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "连不上"
+        },
+        {
+          "label": "cdn.jsdelivr.net",
+          "url": "https://cdn.jsdelivr.net/gh/521xueweihan/GitHub520@main/hosts",
+          "ok": true,
+          "count": 40,
+          "note": "正常"
+        },
+        {
+          "label": "hub.gitmirror.com",
+          "url": "https://hub.gitmirror.com/https://raw.githubusercontent.com/ineo6/hosts/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "连不上"
+        },
+        {
+          "label": "raw.kgithub.com · ineo6/hosts",
+          "url": "https://raw.kgithub.com/ineo6/hosts/master/hosts",
+          "ok": false,
+          "count": 0,
+          "note": "没等到"
+        }
+      ],
+      "domains_seen": 50
+    },
+    "steps": [
+      {
+        "id": "find",
+        "name": "找线路",
+        "ms": 0,
+        "msg": "先用内置 94 条，其余边到边加",
+        "ok": true
+      },
+      {
+        "id": "probe",
+        "name": "测速度",
+        "ms": 2059,
+        "msg": "59 条可用 · 2.1 秒",
+        "ok": true
+      },
+      {
+        "id": "pick",
+        "name": "挑最快的",
+        "ms": 1182,
+        "msg": "21 个域名 · 主站走 20.27.177.113",
+        "ok": true
+      },
+      {
+        "id": "write",
+        "name": "写进系统",
+        "ms": 1,
+        "msg": "写入 21 条，处理 1 条旧记录",
+        "ok": true
+      },
+      {
+        "id": "flush",
+        "name": "刷新缓存",
+        "ms": 22,
+        "msg": "已刷新",
+        "ok": true
+      },
+      {
+        "id": "verify",
+        "name": "实测",
+        "ms": 2372,
+        "msg": "下载 2.0 MB / 2.4 秒 / 863 KB/s",
+        "ok": true
+      }
+    ],
+    "total_ms": 33868,
+    "attempts": 3,
+    "retries": 2,
+    "verify": [
+      {
+        "name": "打开 GitHub 首页",
+        "ok": true,
+        "latency_ms": 253,
+        "note": ""
+      },
+      {
+        "name": "调用 GitHub 接口",
+        "ok": true,
+        "latency_ms": 368,
+        "note": ""
+      },
+      {
+        "name": "读取仓库里的文件",
+        "ok": true,
+        "latency_ms": 934,
+        "note": ""
+      },
+      {
+        "name": "克隆 / 拉取仓库",
+        "ok": true,
+        "latency_ms": 396,
+        "note": ""
+      },
+      {
+        "name": "推送 / 更新仓库",
+        "ok": true,
+        "latency_ms": 412,
+        "note": ""
+      }
+    ],
+    "download": {
+      "ok": true,
+      "bytes": 2097152,
+      "elapsed_ms": 2372,
+      "kbps": 863.2563936401946,
+      "mbps": 0.8430238219142525,
+      "err": ""
+    },
+    "push": {
+      "ok": true,
+      "code": 401,
+      "latency_ms": 361
+    },
+    "history_id": 1797576130681,
+    "auto_opened": false,
+    "auto_browser": ""
+  },
+  "newest_entry": {
+    "id": 1797576130681,
+    "time": "2026-12-18 14:42:10",
+    "ok": true,
+    "ip": "20.27.177.113",
+    "latency_ms": 102,
+    "total_ms": 33868,
+    "speed_kbps": 863.2563936401946,
+    "domains": 21,
+    "attempts": 3,
+    "note": "21 个域名 · 863 KB/s"
+  },
+  "hosts_before_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_mid_md5": "a2ad01da0adb68458c067d53d3679a40",
+  "kept_open": true
+}

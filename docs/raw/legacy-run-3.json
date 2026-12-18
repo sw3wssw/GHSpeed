@@ -1,0 +1,22 @@
+{
+  "tool": "go-2.1.0",
+  "bin": "D:\\GHSpeed\\legacy-go\\dist\\GHSpeed.exe",
+  "started_at": "2026-12-18 14:19:49",
+  "outcome": "failed",
+  "fail_reason": "",
+  "marks_ms": {
+    "ui_ms": 46.8,
+    "find": 15.5,
+    "fail_page": 1619.5,
+    "total": 1619.5
+  },
+  "parsed": {
+    "seed_count": 90,
+    "hosts_github_ip": "140.82.112.4",
+    "tcp_rtt_ms": 268.3
+  },
+  "hosts_before_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_mid_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_after_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_restored": true
+}

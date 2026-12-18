@@ -1,0 +1,13 @@
+GHSpeed 3.0.0 真机 R36 端到端验证记录（校园网，2026-12-18 14:42 起 hosts 生效期间）
+加速结果：IP 20.27.177.113 · 延迟 102 ms · 下载 863 KB/s · 第 3 次尝试成功 · hosts MD5 6d46a58691bb86f6795c40193622b52e -> a2ad01da0adb68458c067d53d3679a40
+1) 浏览器打开 GitHub 首页（系统 Edge，已登录 sw3wssw）：成功，截图 screenshots/15-edge-github-home.jpg
+2) 新建仓库：POST https://api.github.com/user/repos -> 201（4.39s），sw3wssw/ghspeed-smoke-test（公开）
+3) 上传文件：PUT /repos/sw3wssw/ghspeed-smoke-test/contents/hello.txt -> 201（1.26s）
+   commit 55f40504038f83bd3c41876e49e6fed3a2b4a96b
+   blob   82bbbf2506e09ab2a68e8b51a911994aa59c2786
+4) 更新文件：PUT /repos/sw3wssw/ghspeed-smoke-test/contents/hello.txt -> 200（1.28s）
+   commit 176df159d9637e0cb1d770763ba31574f7b728be
+   blob   e028641ed3062626ef3962f5cf521239a7f5096f
+5) 下载仓库 zip：GET https://codeload.github.com/sw3wssw/ghspeed-smoke-test/zip/refs/heads/main -> 200（0.52s，491 字节，经 hosts 中 codeload.github.com -> 20.6.7.16）
+   解压列表：ghspeed-smoke-test-main/、ghspeed-smoke-test-main/hello.txt（压缩包存 docs/raw/ghspeed-smoke-test.zip）
+6) git clone https://github.com/sw3wssw/ghspeed-smoke-test.git：15s 超时（当时校园网对 github.com 的窗口又关了；记录为未完成，后续补测）

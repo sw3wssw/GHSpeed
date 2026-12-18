@@ -1,0 +1,53 @@
+{
+  "tool": "rust-3.0.0",
+  "exe": "D:\\GHSpeed\\rust\\src-tauri\\target\\release\\ghspeed.exe",
+  "pid": 12072,
+  "started_at": "2026-12-18T06:30:12.448Z",
+  "outcome": "failed",
+  "ui_ms": 398,
+  "wall_total_ms": 32948,
+  "steps_timeline": [
+    {
+      "name": "找线路",
+      "doneAt": 33,
+      "msg": "先用内置 94 条，其余边到边加"
+    },
+    {
+      "name": "测速度",
+      "doneAt": 2046,
+      "msg": "66 条可用 · 2.0 秒"
+    },
+    {
+      "name": "挑最快的",
+      "doneAt": 4124,
+      "msg": "24 个域名 · 主站走 20.205.243.166"
+    },
+    {
+      "name": "写进系统",
+      "doneAt": 4124,
+      "msg": "写入 24 条，处理 1 条旧记录"
+    },
+    {
+      "name": "刷新缓存",
+      "doneAt": 4151,
+      "msg": "已刷新"
+    }
+  ],
+  "retry_banners": 2,
+  "result": null,
+  "newest_entry": {
+    "id": 1797575445367,
+    "time": "2026-12-18 14:30:45",
+    "ok": false,
+    "ip": "",
+    "latency_ms": 0,
+    "total_ms": 32915,
+    "speed_kbps": 0,
+    "domains": 0,
+    "attempts": 3,
+    "note": "线路质量太差，网页和 git 都通不了"
+  },
+  "hosts_before_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_after_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_restored": true
+}

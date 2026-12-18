@@ -1,0 +1,35 @@
+name: 功能建议
+description: 有想让 GHSpeed 变得更好的点子？来说说
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在哪里不爽
+      description: 说清楚场景和你遇到的问题，不用想技术方案
+      placeholder: 每次在图书馆连网都要……
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望它变成什么样
+      placeholder: 如果能……就好了
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 大概属于哪类
+      options:
+        - 界面 / 动效
+        - 加速效果 / 线路来源
+        - 使用体验
+        - 文档 / 教程
+        - 其他
+  - type: checkboxes
+    id: redline
+    attributes:
+      label: 确认
+      options:
+        - label: 这个建议不会让程序常驻后台、开机自启、装证书 / 驱动 / 服务 / 计划任务，也不会往第三方服务器传数据
+          required: true

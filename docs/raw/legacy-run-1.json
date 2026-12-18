@@ -1,0 +1,22 @@
+{
+  "tool": "go-2.1.0",
+  "bin": "D:\\GHSpeed\\legacy-go\\dist\\GHSpeed.exe",
+  "started_at": "2026-12-18 13:47:07",
+  "outcome": "failed",
+  "fail_reason": "线路全试过了，一条都连不上                                       │",
+  "marks_ms": {
+    "ui_ms": 55.0,
+    "find": 15.8,
+    "fail_page": 2091.8,
+    "total": 2091.8
+  },
+  "parsed": {
+    "seed_count": 90,
+    "hosts_github_ip": "140.82.112.4",
+    "tcp_rtt_ms": null
+  },
+  "hosts_before_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_mid_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_after_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_restored": true
+}

@@ -1,0 +1,8 @@
+GHSpeed 3.0.0 强杀自愈 / 零残留真机验证记录（2026-12-18 14:55-14:56）
+背景：上一轮真机加速成功后进程被外部终止（未走退出流程），hosts 停留在加速态 A2AD01DA0ADB68458C067D53D3679A40（含 GHSPEED BEGIN/END 块），机器上已无 ghspeed 进程。
+操作：以管理员身份重新启动 ghspeed.exe（测试构建，debug-port 9335）。
+t0=14:55:53 启动前 hosts MD5 = A2AD01DA0ADB68458C067D53D3679A40
+启动后 5 秒：hosts MD5 = 6D46A58691BB86F6795C40193622B52E（与最初原始值一致），GHSPEED 标记数量 0，末尾恢复为 140.82.112.4 github.com，进程存活。
+14:56:14 应用内 check_clean：6 项全部 ok（hosts 已还原 / 加速条目已清除 / 旧记录已恢复 / 临时备份已删除 / 没有安装任何证书 / 没有后台进程），all_ok=true，online=false，running=false。
+14:56:20 调用 exit_app 正常退出：ghspeed 进程数 0，hosts 仍为 6D46A58691BB86F6795C40193622B52E，C:\ProgramData\GHSpeed 备份目录不存在。
+结论：强杀（或异常终止）留下的 hosts 残局在下次启动时自动自愈；空闲态退出不碰 hosts。

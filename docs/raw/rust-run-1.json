@@ -1,0 +1,38 @@
+{
+  "tool": "rust-3.0.0",
+  "exe": "D:\\GHSpeed\\rust\\src-tauri\\target\\release\\ghspeed.exe",
+  "pid": 36652,
+  "started_at": "2026-12-18T05:57:56.094Z",
+  "outcome": "failed",
+  "ui_ms": 411,
+  "wall_total_ms": 13509,
+  "steps_timeline": [
+    {
+      "name": "找线路",
+      "doneAt": 33,
+      "msg": "先用内置 90 条，其余边到边加"
+    },
+    {
+      "name": "测速度",
+      "doneAt": 2303,
+      "msg": "76 条可用 · 2.3 秒"
+    }
+  ],
+  "retry_banners": 2,
+  "result": null,
+  "newest_entry": {
+    "id": 1797573489572,
+    "time": "2026-12-18 13:58:09",
+    "ok": false,
+    "ip": "",
+    "latency_ms": 0,
+    "total_ms": 13474,
+    "speed_kbps": 0,
+    "domains": 0,
+    "attempts": 3,
+    "note": "线路质量太差，网页和 git 都通不了"
+  },
+  "hosts_before_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_after_md5": "6d46a58691bb86f6795c40193622b52e",
+  "hosts_restored": true
+}
