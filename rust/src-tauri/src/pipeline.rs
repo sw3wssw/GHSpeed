@@ -702,7 +702,8 @@ pub async fn run_acceleration(input: RunInput) -> RunOutcome {
                 res.auto_opened = false;
                 res.auto_browser = String::new();
                 if let Some((name, path)) = &input.browser {
-                    if !path.is_empty() && winsys::open_url("https://github.com", Some(path)).is_ok() {
+                    let target = if path.is_empty() { None } else { Some(path.as_str()) };
+                    if winsys::open_url("https://github.com", target).is_ok() {
                         res.auto_opened = true;
                         res.auto_browser = name.clone();
                     }

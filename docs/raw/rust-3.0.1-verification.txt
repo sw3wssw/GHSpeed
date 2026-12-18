@@ -1,0 +1,8 @@
+GHSpeed 3.0.1 真机复测原始记录（2026-12-18，管理员上下文，Windows 11 26300，校园网）
+hosts 基线 MD5: 6D46A58691BB86F6795C40193622B52E
+1) 加速中停止并还原: 回到空闲视图; toast=已停止，hosts 已还原; hosts MD5=6D46A58691BB86F6795C40193622B52E; check_clean all_ok=true (6/6)
+2) 加速中点 X (0.8s 时处于测速度): 1.4s 后进程无; hosts MD5=6D46A58691BB86F6795C40193622B52E; WebView2 目录=false; 数据目录只剩 history.json/settings.json
+3) 在线成功态点 X: 1.3s 后进程无; hosts MD5=6D46A58691BB86F6795C40193622B52E; WebView2 目录=false; 数据目录只剩 history.json/settings.json
+4) 正式版 dist/GHSpeed.exe 管理员启动: MainWindowTitle=GHSpeed, Responding=True; 关闭后进程无; hosts MD5=6D46A58691BB86F6795C40193622B52E; WebView2 目录=false
+5) 完整加速 3 次均 1 轮成功: 5512ms/163ms/989KB/s/23域名; 4669ms/99ms/1521KB/s/24域名; 4778ms/129ms/1318KB/s/24域名
+6) 正式版大小 4957696 字节; SHA256 47959EBB49A4ACAF5FD41CFCAF65CE6DA7C7B84FA1819C4BD8F74EF9B5022200; MD5 DCF33D64B8D4EF41D25E5D16FABB4A9E; 内嵌 requireAdministrator=true; 不含 GHSPEED_DEBUG_PORT

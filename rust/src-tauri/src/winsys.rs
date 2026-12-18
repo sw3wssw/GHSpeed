@@ -15,7 +15,9 @@ mod imp {
     use super::BrowserInfo;
     use std::os::windows::process::CommandExt;
     use std::path::{Path, PathBuf};
-    use std::process::Command;
+    use std::process::{Command, Stdio};
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::System::Threading::{OpenProcess, WaitForSingleObject};
     use windows_sys::Win32::UI::Shell::{IsUserAnAdmin, ShellExecuteW};
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         MessageBoxW, IDYES, MB_ICONWARNING, MB_SETFOREGROUND, MB_YESNO,
@@ -23,6 +25,8 @@ mod imp {
 
     const CREATE_NO_WINDOW: u32 = 0x08000000;
     const SW_SHOWNORMAL: i32 = 1;
+    const SYNCHRONIZE: u32 = 0x0010_0000;
+    const INFINITE: u32 = 0xFFFF_FFFF;
 
     fn to_wide(s: &str) -> Vec<u16> {
         s.encode_utf16().chain(std::iter::once(0)).collect()
@@ -174,6 +178,61 @@ mod imp {
         }
     }
 
+    pub fn open_folder(dir: &std::path::Path) -> Result<(), String> {
+        let verb = to_wide("open");
+        let file = to_wide(&dir.to_string_lossy());
+        let r = unsafe {
+            ShellExecuteW(
+                std::ptr::null_mut(),
+                verb.as_ptr(),
+                file.as_ptr(),
+                std::ptr::null(),
+                std::ptr::null(),
+                SW_SHOWNORMAL,
+            )
+        };
+        if r as isize <= 32 {
+            Err("打开文件夹失败".into())
+        } else {
+            Ok(())
+        }
+    }
+
+    /// 等另一个进程彻底退出（最多 timeout_ms 毫秒），用于退出后的 WebView2 缓存清理助手。
+    pub fn wait_pid_exit(pid: u32, timeout_ms: u32) {
+        if pid == 0 {
+            return;
+        }
+        unsafe {
+            let h = OpenProcess(SYNCHRONIZE, 0, pid);
+            if !h.is_null() {
+                let wait = if timeout_ms == 0 { INFINITE } else { timeout_ms };
+                WaitForSingleObject(h, wait);
+                CloseHandle(h);
+            }
+        }
+    }
+
+    /// 拉起一个同 exe 的隐藏清理助手：主进程退出、WebView2 子进程释放文件后，把缓存目录整个删掉。
+    pub fn spawn_webview_cleanup() -> bool {
+        let dir = super::webview_data_dir();
+        if !dir.exists() {
+            return true;
+        }
+        let Ok(exe) = std::env::current_exe() else {
+            return false;
+        };
+        Command::new(exe)
+            .arg("--cleanup-webview")
+            .arg(std::process::id().to_string())
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .is_ok()
+    }
+
     pub fn webview2_installed() -> bool {
         use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
         use winreg::RegKey;
@@ -269,6 +328,13 @@ mod imp {
     }
     pub fn open_url(_url: &str, _browser: Option<&str>) -> Result<(), String> {
         Err("非 Windows 环境不支持打开浏览器".into())
+    }
+    pub fn open_folder(_dir: &std::path::Path) -> Result<(), String> {
+        Err("非 Windows 环境不支持打开文件夹".into())
+    }
+    pub fn wait_pid_exit(_pid: u32, _timeout_ms: u32) {}
+    pub fn spawn_webview_cleanup() -> bool {
+        true
     }
     pub fn webview2_installed() -> bool {
         false

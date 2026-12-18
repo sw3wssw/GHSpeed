@@ -7,231 +7,224 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 图标库 -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="lg-logo" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#6ee7f9"/><stop offset=".45" stop-color="#2f7cf6"/><stop offset="1" stop-color="#7c3aed"/>
-      </linearGradient>
-      <linearGradient id="lg-orb" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
-      </linearGradient>
-    </defs>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2.1c.6-.3 1.2.2 1.1.8l-1 6.4h4.6c.7 0 1 .9.6 1.4L11 21.6c-.5.6-1.4.1-1.2-.6l1.4-6.6H6.4c-.7 0-1.1-.8-.6-1.3L13.4 2.1z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/><path d="M4 12h16" opacity=".55"/><circle cx="12" cy="12" r="2"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.8"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.2c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V6L12 3z"/><path d="M8.7 12.1l2.3 2.3 4.4-4.6"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.2c.1.9.8 1.5 1.7 1.5h5.8c.9 0 1.6-.6 1.7-1.5L17.5 7"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7c0-1.2-1-2.2-2.2-2.2H6.7c-1.2 0-2.2 1-2.2 2.2v6.6c0 1.2 1 2.2 2.2 2.2h1.8"/></symbol>
-    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1.1" fill="currentColor" stroke="none"/><path d="M12 21c-1 0-1.4-1.3-.6-2 .7-.6 2-.4 3 .2"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5H19v5.5M19 5l-8 8"/><path d="M18 14v4.2c0 .9-.8 1.8-1.8 1.8H6.3c-1 0-1.8-.8-1.8-1.8V8.3c0-1 .8-1.8 1.8-1.8H10"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.6-3.9-9S9.4 5.5 12 3z"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8l9.2 15.7H2.8L12 3.8z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.1" r=".95" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.4" fill="currentColor"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2c0-.8.9-1.3 1.6-.9l10 6.8c.6.4.6 1.4 0 1.8l-10 6.8c-.7.4-1.6-.1-1.6-.9V5.2z"/></symbol>
-    <symbol id="i-browser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18"/><circle cx="6.3" cy="6.8" r=".8" fill="currentColor" stroke="none"/><circle cx="9" cy="6.8" r=".8" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9l-4.3 3.9L16.4 19 12 15.8 7.6 19l1.2-6.1L4.5 9l5.6-1.4L12 2z"/></symbol>
-    <symbol id="i-unplug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6.5 8h11v3.2c0 3-2.4 5.6-5.5 5.8V21"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5c0-1.1.9-2 2-2h4l2 2.2h7c1.1 0 2 .9 2 2v7.8c0 1.1-.9 2-2 2h-13c-1.1 0-2-.9-2-2V7.5z"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6.5h12M8 12h12M8 17.5h12"/><circle cx="4.2" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="17.5" r="1" fill="currentColor" stroke="none"/></symbol>
-  </svg>
+  <div class="ambient" aria-hidden="true"></div>
 
-  <!-- 背景：流动光斑 -->
-  <div id="bg" aria-hidden="true">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-    <div class="blob b4"></div>
-    <div class="grain"></div>
-  </div>
+  <!-- 隐形顶栏 -->
+  <header class="topbar" id="topbar" data-tauri-drag-region>
+    <button class="icon-btn" id="btn-menu" title="使用记录" aria-label="使用记录">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="win-controls">
+      <button class="icon-btn" id="btn-settings" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.3a7.7 7.7 0 0 0 0-2.6l2-1.5-2-3.4-2.3.9a7.7 7.7 0 0 0-2.2-1.3L14.5 3h-4l-.4 2.4a7.7 7.7 0 0 0-2.2 1.3l-2.3-.9-2 3.4 2 1.5a7.7 7.7 0 0 0 0 2.6l-2 1.5 2 3.4 2.3-.9a7.7 7.7 0 0 0 2.2 1.3l.4 2.4h4l.4-2.4a7.7 7.7 0 0 0 2.2-1.3l2.3.9 2-3.4-2-1.5Z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-min" title="最小化" aria-label="最小化">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn close" id="btn-close" title="关闭并清理" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
 
-  <div id="app">
-    <!-- 自绘标题栏 -->
-    <header id="titlebar" data-tauri-drag-region>
-      <div class="brand" data-tauri-drag-region>
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <defs><linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7f9"/><stop offset=".45" stop-color="#2f7cf6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
-          <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#lg-b)"/>
-          <rect x="4.2" y="4.2" width="55.6" height="55.6" rx="14" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>
-          <path d="M32 47V20M32 20L20.5 32.5M32 20l11.5 12.5" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="brand-name">GHSpeed</span>
-        <span class="brand-ver">3.0</span>
+  <main id="main">
+    <!-- 静止态 -->
+    <section id="view-idle" class="view idle-view">
+      <h1 class="hero-title" id="idle-title">准备好了吗</h1>
+      <p class="last-line" id="last-line"></p>
+      <button class="main-btn" id="btn-start">开始加速</button>
+      <div class="sub-links">
+        <button class="text-btn" id="link-testonly">仅测速</button>
+        <span class="dot">·</span>
+        <button class="text-btn" id="link-clean-idle">检查残留</button>
       </div>
+      <p class="proxy-note hidden" id="proxy-note"><span class="proxy-dot"></span>检测到系统代理，可能影响测速，建议先关闭</p>
+    </section>
 
-      <nav id="nav" aria-label="主导航">
-        <span id="nav-pill"></span>
-        <button class="nav-btn active" data-view="home"><svg><use href="#i-bolt"/></svg>首页</button>
-        <button class="nav-btn" data-view="history"><svg><use href="#i-clock"/></svg>历史</button>
-        <button class="nav-btn" data-view="settings"><svg><use href="#i-sliders"/></svg>设置</button>
-        <button class="nav-btn" data-view="about"><svg><use href="#i-info"/></svg>关于</button>
-      </nav>
-
-      <div class="title-right" data-tauri-drag-region>
-        <div id="status-chip" class="chip offline" title="当前状态"><i class="dot"></i><span id="status-text">未加速</span></div>
+    <!-- 加速中 / 仅测速中 -->
+    <section id="view-run" class="view run-view hidden">
+      <div class="run-inner">
+        <h1 class="hero-title run-title">正在为你挑最快的路</h1>
+        <p class="run-meta"><span id="run-attempt">第 1 次尝试</span></p>
+        <ol class="steps" id="steps"></ol>
+        <div class="progress-wrap">
+          <div class="progress-track"><span id="run-bar"></span></div>
+          <div class="progress-caption">
+            <span id="run-label">正在准备</span>
+            <span id="run-percent">0%</span>
+          </div>
+        </div>
+        <button class="pill-outline" id="btn-stop">停止并还原</button>
       </div>
+    </section>
 
-      <div class="win-controls">
-        <button id="btn-min" title="最小化" aria-label="最小化"><svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>
-        <button id="btn-max" title="最大化" aria-label="最大化"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <button id="btn-close" class="danger" title="退出（自动还原 hosts）" aria-label="退出"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></button>
+    <!-- 成功态 -->
+    <section id="view-success" class="view success-view hidden">
+      <div class="result-core">
+        <h1 class="hero-title ok-title">已经连上了</h1>
+        <p class="result-line">
+          <span id="res-ip"></span><span class="sep">·</span><span id="res-lat"></span><span class="sep">·</span><span id="res-speed"></span>
+        </p>
+        <button class="main-btn" id="btn-open-github">打开 GitHub</button>
+        <div class="sub-links">
+          <button class="text-btn" id="link-again">重新加速</button>
+          <span class="dot">·</span>
+          <button class="text-btn" id="link-testonly-success">仅测速</button>
+          <span class="dot">·</span>
+          <button class="text-btn" id="link-clean-success">检查残留</button>
+        </div>
       </div>
+      <div class="result-scroll" id="result-scroll">
+        <div class="detail-grid">
+          <section class="detail-block">
+            <h2>实测结果</h2>
+            <ul class="verify-list" id="verify-list"></ul>
+          </section>
+          <section class="detail-block">
+            <h2>本次概况</h2>
+            <dl class="summary-grid" id="summary-grid"></dl>
+          </section>
+        </div>
+        <section class="detail-block detail-section">
+          <h2>每一步耗时</h2>
+          <div class="timing-grid" id="steps-timing"></div>
+        </section>
+        <section class="detail-block detail-section">
+          <h2>线路来源</h2>
+          <div class="source-grid" id="source-grid"></div>
+        </section>
+        <section class="detail-block detail-section">
+          <h2>本次生效域名 <span class="count" id="domain-count"></span></h2>
+          <div class="table-wrap">
+            <table class="data-table domain-table">
+              <thead><tr><th>域名</th><th>IP</th><th>延迟</th><th>克隆</th><th>上传</th></tr></thead>
+              <tbody id="domain-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 仅测速结果 -->
+    <section id="view-test" class="view success-view hidden">
+      <div class="result-core">
+        <h1 class="hero-title ok-title">测速完成</h1>
+        <p class="result-line" id="test-summary"></p>
+        <p class="test-note">只做了测速，没有改动系统设置</p>
+        <button class="main-btn" id="btn-test-apply">开始加速</button>
+        <div class="sub-links">
+          <button class="text-btn" id="link-test-again">重新测速</button>
+          <span class="dot">·</span>
+          <button class="text-btn" id="link-clean-test">检查残留</button>
+        </div>
+      </div>
+      <div class="result-scroll">
+        <section class="detail-block">
+          <h2>最快的线路 <span class="count" id="test-count"></span></h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>域名</th><th>IP</th><th>延迟</th><th>克隆</th><th>上传</th></tr></thead>
+              <tbody id="test-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 失败态 -->
+    <section id="view-fail" class="view fail-view hidden">
+      <h1 class="hero-title bad-title">这次没连上</h1>
+      <p class="fail-reason" id="fail-reason"></p>
+      <p class="fail-meta" id="fail-meta"></p>
+      <button class="main-btn" id="btn-retry">再试一次</button>
+      <div class="sub-links">
+        <button class="text-btn" id="link-diag">复制诊断信息</button>
+        <span class="dot">·</span>
+        <button class="text-btn" id="link-clean-fail">检查残留</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 左侧使用记录抽屉 -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <header class="drawer-head">
+      <h2>使用记录</h2>
+      <button class="icon-btn" id="drawer-close" title="收起" aria-label="收起">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </header>
+    <div class="history-list" id="history-list"></div>
+    <footer class="drawer-foot">
+      <button class="text-btn danger" id="btn-clear-history">清空记录</button>
+    </footer>
+  </aside>
 
-    <main id="main">
-      <!-- ============ 首页 ============ -->
-      <section id="view-home" class="view active">
-        <div id="home-body"></div>
-      </section>
-
-      <!-- ============ 历史 ============ -->
-      <section id="view-history" class="view">
-        <div class="view-head">
+  <!-- 设置弹窗 -->
+  <div class="modal-layer hidden" id="settings-modal">
+    <div class="modal-card settings-card" role="dialog" aria-modal="true" aria-label="设置">
+      <header class="modal-head">
+        <h2>设置</h2>
+        <button class="icon-btn" id="settings-close" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body">
+        <div class="setting-row">
+          <div class="setting-name">外观主题</div>
+          <div class="segmented" id="theme-seg" role="group" aria-label="外观主题">
+            <button type="button" data-choice="dark">深色</button>
+            <button type="button" data-choice="light">浅色</button>
+            <button type="button" data-choice="system">跟随系统</button>
+          </div>
+        </div>
+        <div class="setting-row">
           <div>
-            <h2>加速记录</h2>
-            <p class="sub">成功和失败都会记下来，只留最近 200 条</p>
+            <div class="setting-name">提示音</div>
+            <div class="setting-hint">成功或失败时轻轻响一声</div>
           </div>
-          <div class="head-actions">
-            <span id="history-count" class="pill-soft">0 条</span>
-            <button id="btn-clear-history" class="btn ghost small"><svg><use href="#i-trash"/></svg>清空记录</button>
+          <button class="switch" id="sw-sound" role="switch" aria-checked="false"><span class="knob"></span></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-name">加速成功后自动打开 GitHub</div>
+          <button class="switch" id="sw-auto-open" role="switch" aria-checked="false"><span class="knob"></span></button>
+        </div>
+        <div class="setting-row sub-row" id="browser-row">
+          <div class="setting-name">使用浏览器</div>
+          <select class="select" id="browser-select" aria-label="使用浏览器"></select>
+        </div>
+        <div class="setting-row">
+          <div class="setting-name">数据位置</div>
+          <div class="path-cell">
+            <span class="path-text" id="data-path"></span>
+            <button class="ghost-btn small" id="btn-open-data">打开</button>
           </div>
         </div>
-        <div id="history-list" class="scroll-area"></div>
-      </section>
-
-      <!-- ============ 设置 ============ -->
-      <section id="view-settings" class="view">
-        <div class="view-head">
-          <div>
-            <h2>设置</h2>
-            <p class="sub">改完立刻生效，自动保存</p>
-          </div>
-        </div>
-        <div class="settings-grid scroll-area">
-
-          <div class="glass card set-card">
-            <div class="card-title"><span class="ico"><svg><use href="#i-palette"/></svg></span><div><h3>外观</h3><p>给玻璃换个底色</p></div></div>
-            <div class="theme-opts" id="theme-opts">
-              <button class="theme-opt" data-theme="dark"><span class="sw sw-dark"><i></i><i></i></span><b>深空玻璃</b><em>夜里用，眼睛舒服</em></button>
-              <button class="theme-opt" data-theme="light"><span class="sw sw-light"><i></i><i></i></span><b>晨雾玻璃</b><em>白天用，清清爽爽</em></button>
-              <button class="theme-opt" data-theme="system"><span class="sw sw-auto"><i></i><i></i></span><b>跟随系统</b><em>系统深色就深色</em></button>
-            </div>
-          </div>
-
-          <div class="glass card set-card">
-            <div class="card-title"><span class="ico"><svg><use href="#i-browser"/></svg></span><div><h3>成功后自动打开 GitHub</h3><p>选一个你常用的浏览器；测速永远走直连，不经过浏览器</p></div></div>
-            <div id="browser-list" class="browser-list"></div>
-            <div class="card-foot"><button id="btn-rescan-browsers" class="btn ghost small"><svg><use href="#i-refresh"/></svg>重新扫描浏览器</button></div>
-          </div>
-
-          <div class="glass card set-card">
-            <div class="card-title"><span class="ico"><svg><use href="#i-volume"/></svg></span><div><h3>提示音</h3><p>加速成功时叮咚一下（默认关）</p></div></div>
-            <label class="switch-row"><span>成功提示音</span><input type="checkbox" id="sound-toggle" class="switch"/></label>
-          </div>
-
-          <div class="glass card set-card wide">
-            <div class="card-title"><span class="ico"><svg><use href="#i-globe"/></svg></span><div><h3>重新测速</h3><p>立刻重新走一遍测速，把 hosts 换成当前最快的线路并重写；还没加速时会直接开始一次加速</p></div>
-              <div class="title-actions">
-                <button id="btn-speedtest" class="btn ghost small"><svg><use href="#i-play"/></svg>仅测速，不写 hosts</button>
-                <button id="btn-recheck-lines" class="btn primary small"><svg><use href="#i-refresh"/></svg>重新测速</button>
-              </div>
-            </div>
-            <div id="speed-area" class="speed-area">
-              <p class="empty-hint">点「重新测速」后会回到首页开始挑线并重写 hosts；点「仅测速」只看看现在哪些线路活着，不修改任何系统设置。</p>
-            </div>
-          </div>
-
-          <div class="glass card set-card wide">
-            <div class="card-title"><span class="ico"><svg><use href="#i-folder"/></svg></span><div><h3>数据存在哪</h3><p>只存设置和历史记录两个小文件；卸载时直接删文件夹就行</p></div></div>
-            <div class="path-box"><svg><use href="#i-folder"/></svg><code id="data-dir">—</code></div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============ 关于 ============ -->
-      <section id="view-about" class="view">
-        <div class="about-wrap scroll-area">
-          <div class="glass card about-hero">
-            <div class="about-logo">
-              <svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="15" fill="url(#lg-b)"/><rect x="4.2" y="4.2" width="55.6" height="55.6" rx="14" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/><path d="M32 47V20M32 20L20.5 32.5M32 20l11.5 12.5" fill="none" stroke="#fff" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="about-title">
-              <h2>GHSpeed <span class="ver-tag">v<span id="about-version">3.0.0</span></span></h2>
-              <p>给 GitHub 挑一条最快的路，用完自动打扫干净。</p>
-            </div>
-            <div class="about-actions">
-              <button id="btn-open-repo" class="btn primary"><svg><use href="#i-github"/></svg>打开 GitHub 仓库</button>
-              <button id="btn-replay-onboarding" class="btn ghost"><svg><use href="#i-spark"/></svg>再看一遍新手引导</button>
-            </div>
-          </div>
-
-          <div class="about-grid">
-            <div class="glass card about-cell">
-              <span class="cell-label">作者</span>
-              <span class="cell-value" id="about-author">—</span>
-              <span class="cell-note">个人业余项目，用爱发电</span>
-            </div>
-            <div class="glass card about-cell">
-              <span class="cell-label">开源协议</span>
-              <span class="cell-value">MIT + Commons Clause</span>
-              <span class="cell-note">随便看、随便改、随便二创；<b>禁止拿来卖钱</b></span>
-            </div>
-            <div class="glass card about-cell">
-              <span class="cell-label">技术栈</span>
-              <span class="cell-value">Rust + Tauri 2 + WebView2</span>
-              <span class="cell-note">单个 exe，几 MB 大小，不用装任何运行库</span>
-            </div>
-            <div class="glass card about-cell">
-              <span class="cell-label">它是怎么工作的</span>
-              <span class="cell-value">只改 hosts 文件</span>
-              <span class="cell-note">不装驱动、不改注册表、不驻留后台；退出时逐字节还原</span>
-            </div>
-          </div>
-
-          <div class="glass card about-thanks">
-            <h3>致谢</h3>
-            <p>线路来源：<b>GitHub520</b>、<b>ineo6/hosts</b>、<b>GitMirror</b>、<b>ghproxy</b>、<b>gh-proxy</b> 等公益 hosts 与镜像项目，以及所有无偿维护线路的人。</p>
-            <p>开源依赖：Tauri、Rust、Tokio、rustls、webpki-roots、reqwest、serde、chrono、winreg、windows-sys 等（完整列表见仓库 <code>Cargo.lock</code>）。</p>
-          </div>
-        </div>
-      </section>
-    </main>
+      </div>
+      <footer class="about-foot">
+        <div class="about-line"><span id="about-line">GHSpeed 3.0.1 · 作者 sw3wssw · MIT + Commons Clause</span></div>
+        <button class="ghost-btn" id="btn-open-repo">GitHub 仓库 ↗</button>
+      </footer>
+    </div>
   </div>
 
-  <!-- 首次引导 -->
-  <div id="onboarding" class="overlay hidden">
-    <div class="glass modal-card onboarding-card">
-      <div class="ob-progress"><span class="ob-bar" id="ob-bar"></span></div>
-      <div id="ob-slides"></div>
-      <div class="ob-foot">
-        <button id="ob-skip" class="btn text">跳过</button>
-        <div class="ob-dots" id="ob-dots"></div>
-        <button id="ob-next" class="btn primary">下一步</button>
+  <!-- 检查残留弹窗 -->
+  <div class="modal-layer hidden" id="clean-modal">
+    <div class="modal-card clean-card" role="dialog" aria-modal="true" aria-label="残留自检">
+      <header class="modal-head">
+        <h2>残留自检</h2>
+        <button class="icon-btn" id="clean-close" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="clean-body">
+        <div class="clean-summary" id="clean-summary"></div>
+        <ul class="clean-list" id="clean-list"></ul>
       </div>
     </div>
   </div>
 
-  <!-- 通用弹窗 -->
-  <div id="modal" class="overlay hidden">
-    <div class="glass modal-card" id="modal-card" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3 id="modal-title">标题</h3>
-        <button id="modal-close" class="icon-btn" aria-label="关闭"><svg><use href="#i-x"/></svg></button>
-      </div>
-      <div id="modal-body" class="modal-body"></div>
-      <div id="modal-foot" class="modal-foot"></div>
-    </div>
-  </div>
-
-  <div id="toasts"></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="app.js"></script>
 </body>

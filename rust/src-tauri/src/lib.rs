@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager, State};
 
-pub const VERSION: &str = "3.0.0";
+pub const VERSION: &str = "3.0.1";
 pub const AUTHOR: &str = "sw3wssw";
 pub const REPO_URL: &str = "https://github.com/sw3wssw/GHSpeed";
 pub const LICENSE_NAME: &str = "MIT + Commons Clause（可二创，禁止售卖）";
@@ -128,16 +128,15 @@ fn ui_ready(app: AppHandle) {
 }
 
 fn browser_option(s: &settings::Settings) -> Option<(String, String)> {
-    if s.browser_path.is_empty() {
-        None
-    } else {
-        let name = if s.browser_name.is_empty() {
-            "浏览器".to_string()
-        } else {
-            s.browser_name.clone()
-        };
-        Some((name, s.browser_path.clone()))
+    if !s.auto_open {
+        return None;
     }
+    let name = if s.browser_name.is_empty() {
+        "系统默认浏览器".to_string()
+    } else {
+        s.browser_name.clone()
+    };
+    Some((name, s.browser_path.clone()))
 }
 
 #[tauri::command]
@@ -239,13 +238,24 @@ async fn shutdown(app: &AppHandle, state: &AppState) {
     }
     winsys::flush_dns();
 
-    // 3. 销毁窗口，然后清掉 WebView2 缓存目录（等 WebView2 子进程退出，最多等 3 秒）
+    // 3. 销毁窗口，然后让隐藏清理助手等主进程退出、WebView2 子进程释放文件后删掉缓存目录
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.hide();
         let _ = w.destroy();
     }
     let dir = winsys::webview_data_dir();
-    for _ in 0..30 {
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = winsys::spawn_webview_cleanup();
+
+    // 4. 退出
+    app.exit(0);
+}
+
+/// 退出后的清理助手模式：等主进程彻底退出，再把 WebView2 缓存目录删干净（最多重试 8 秒）。
+fn cleanup_webview_after_exit(pid: u32) {
+    winsys::wait_pid_exit(pid, 15000);
+    let dir = winsys::webview_data_dir();
+    for _ in 0..80 {
         if !dir.exists() {
             break;
         }
@@ -253,11 +263,8 @@ async fn shutdown(app: &AppHandle, state: &AppState) {
         if !dir.exists() {
             break;
         }
-        tokio::time::sleep(Duration::from_millis(100)).await;
+        std::thread::sleep(Duration::from_millis(100));
     }
-
-    // 4. 退出
-    app.exit(0);
 }
 
 #[tauri::command]
@@ -304,6 +311,13 @@ fn open_github(state: State<'_, AppState>) -> Result<(), String> {
         }
     };
     winsys::open_url("https://github.com", path.as_deref())
+}
+
+#[tauri::command]
+fn open_data_dir() -> Result<(), String> {
+    let dir = hosts::data_dir();
+    std::fs::create_dir_all(&dir).map_err(|e| format!("建不了数据目录：{e}"))?;
+    winsys::open_folder(&dir)
 }
 
 #[tauri::command]
@@ -429,6 +443,16 @@ fn speedtest(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
 }
 
 pub fn run() {
+    // 退出清理助手：由主进程在退出前拉起，等主进程退出后删掉 WebView2 缓存目录
+    if std::env::args().nth(1).as_deref() == Some("--cleanup-webview") {
+        let pid = std::env::args()
+            .nth(2)
+            .and_then(|s| s.parse::<u32>().ok())
+            .unwrap_or(0);
+        cleanup_webview_after_exit(pid);
+        return;
+    }
+
     probe::init_crypto();
 
     // 缺 WebView2：不白屏、不闪退，弹大白话提示并给官方下载入口
@@ -439,7 +463,6 @@ pub fn run() {
 
     // WebView2 缓存目录收拢到 %LOCALAPPDATA%\GHSpeed\WebView2，退出时清掉
     let wv_dir = winsys::webview_data_dir();
-    let _ = std::fs::create_dir_all(&wv_dir);
     std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", &wv_dir);
 
     let app = tauri::Builder::default()
@@ -461,6 +484,7 @@ pub fn run() {
             clear_history,
             update_settings,
             open_github,
+            open_data_dir,
             open_external,
             ui_ready,
             recheck_proxy,
@@ -500,6 +524,8 @@ pub fn run() {
             });
 
             let wv = winsys::webview_data_dir();
+            // 单实例过滤之后才动缓存目录：顺手清掉上次强杀/异常退出留下的残渣
+            let _ = std::fs::remove_dir_all(&wv);
             let _ = std::fs::create_dir_all(&wv);
             #[allow(unused_mut)]
             let mut builder = tauri::WebviewWindowBuilder::new(

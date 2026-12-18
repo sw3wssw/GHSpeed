@@ -1,6 +1,6 @@
 [package]
 name = "ghspeed"
-version = "3.0.0"
+version = "3.0.1"
 description = "GHSpeed - GitHub 直连加速（只改 hosts，退出即还原）"
 authors = ["sw3wssw"]
 edition = "2021"
@@ -32,6 +32,7 @@ winreg = "0.55"
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [
   "Win32_Foundation",
+  "Win32_System_Threading",
   "Win32_UI_Shell",
   "Win32_UI_WindowsAndMessaging",
 ] }

@@ -1,4 +1,4 @@
-// GHSpeed 3.0.0（Rust 新版）同机基准：通过 WebView2 CDP 点「开始加速」并计时到结果页渲染。
+// GHSpeed 3.0.1（Rust 极简界面版）同机基准：通过 WebView2 CDP 点「开始加速」并计时到结果页渲染。
 // 需要带 `--features debug-port` 构建的 exe；需在管理员上下文运行（要写 hosts）。
 // 用法：node bench_gui.mjs <exe> <输出 json> [结果截图 png] [端口]
 import fs from 'node:fs';
@@ -77,15 +77,16 @@ const SNAP_EXPR = `(() => {
   const q = (s) => document.querySelector(s);
   const steps = [...document.querySelectorAll('#steps .step')].map((li) => ({
     status: li.dataset.status,
-    name: li.querySelector('b') ? li.querySelector('b').textContent : '',
+    name: li.querySelector('.step-name') ? li.querySelector('.step-name').textContent : '',
     msg: li.querySelector('.step-msg') ? li.querySelector('.step-msg').textContent : '',
   }));
-  const phase = q('.home-state.result .res-orb.ok') ? 'success' : q('.home-state.result .res-orb.bad') ? 'failed' : q('.home-state.run') ? 'running' : q('.home-state.idle') ? 'idle' : 'unknown';
+  const visible = (id) => q(id) && !q(id).classList.contains('hidden');
+  const phase = visible('#view-success') ? 'success' : visible('#view-fail') ? 'failed' : visible('#view-run') ? 'running' : visible('#view-idle') ? 'idle' : 'unknown';
   return {
     phase,
     pct: q('#run-percent') ? q('#run-percent').textContent : '',
     attempt: q('#run-attempt') ? q('#run-attempt').textContent : '',
-    retry: q('#retry-banner') && !q('#retry-banner').classList.contains('hidden') ? q('#retry-banner').textContent : '',
+    retry: q('#run-attempt') && !q('#run-attempt').classList.contains('hidden') ? q('#run-attempt').textContent : '',
     steps,
   };
 })()`;
@@ -168,7 +169,7 @@ async function main() {
     await sleep(300);
     const md5After = hostsMd5();
     const out = {
-      tool: 'rust-3.0.0',
+      tool: 'rust-3.0.1',
       exe: exeArg,
       pid,
       started_at: new Date(clickAt).toISOString(),

@@ -13,24 +13,28 @@ pub fn settings_path() -> PathBuf {
 pub struct Settings {
     /// "dark" | "light" | "system"
     pub theme: String,
-    /// 浏览器 id（空 = 不自动打开）
+    /// 浏览器 id（空 = 系统默认浏览器）
     pub browser_id: String,
     pub browser_name: String,
     pub browser_path: String,
+    /// 旧版新手引导字段，保留兼容 3.0.0 配置
     pub onboarding_seen: bool,
-    /// 提示音（默认关）
+    /// 提示音（默认开）
     pub sound: bool,
+    /// 加速成功后自动打开 GitHub（默认关）
+    pub auto_open: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Settings {
-            theme: "dark".into(),
+            theme: "system".into(),
             browser_id: String::new(),
             browser_name: String::new(),
             browser_path: String::new(),
-            onboarding_seen: false,
-            sound: false,
+            onboarding_seen: true,
+            sound: true,
+            auto_open: false,
         }
     }
 }
@@ -38,7 +42,7 @@ impl Default for Settings {
 impl Settings {
     pub fn sanitize(&mut self) {
         if !matches!(self.theme.as_str(), "dark" | "light" | "system") {
-            self.theme = "dark".into();
+            self.theme = "system".into();
         }
         if self.browser_path.is_empty() {
             self.browser_id.clear();
@@ -49,13 +53,26 @@ impl Settings {
 
 pub fn load() -> Settings {
     match fs::read(settings_path()) {
-        Ok(bytes) => match serde_json::from_slice::<Settings>(&bytes) {
-            Ok(mut s) => {
-                s.sanitize();
-                s
+        Ok(bytes) => {
+            // 3.0.0 的旧设置没有 auto_open 字段；升级到 3.0.1 时套用新默认（跟随系统、提示音开、不自动打开）
+            let legacy = serde_json::from_slice::<serde_json::Value>(&bytes)
+                .ok()
+                .and_then(|v| v.as_object().map(|o| !o.contains_key("auto_open")))
+                .unwrap_or(false);
+            match serde_json::from_slice::<Settings>(&bytes) {
+                Ok(mut s) => {
+                    if legacy {
+                        s.theme = "system".into();
+                        s.sound = true;
+                        s.auto_open = false;
+                        let _ = save(&s);
+                    }
+                    s.sanitize();
+                    s
+                }
+                Err(_) => Settings::default(),
             }
-            Err(_) => Settings::default(),
-        },
+        }
         Err(_) => Settings::default(),
     }
 }
